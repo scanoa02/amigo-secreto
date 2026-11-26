@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Amigo Secreto en familia</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Fraunces:opsz,wght@9..144,700&family=Nunito+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* tarjetas de regalo en una columna, con pestañas por persona fijas arriba */
+:root{--bg:#f3f6f4;--card:#fff;--fg:#17261f;--muted:#55665e;--line:#d9e2dd;--pine:#14533c;--on:#fff;--berry:#a5213a;--warnbg:#fdecc8;--warnfg:#6b4300}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1713;--card:#18231e;--fg:#e8f0ec;--muted:#a4b5ad;--line:#2b3a33;--pine:#7fd1ae;--on:#08231a;--berry:#ff8d9f;--warnbg:#473611;--warnfg:#ffdf9a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1713;--card:#18231e;--fg:#e8f0ec;--muted:#a4b5ad;--line:#2b3a33;--pine:#7fd1ae;--on:#08231a;--berry:#ff8d9f;--warnbg:#473611;--warnfg:#ffdf9a;color-scheme:dark}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--fg);font:16px/1.45 "Nunito Sans",system-ui,sans-serif}
+.wrap{max-width:34rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{padding-block:22px 12px}h1{font:700 2rem/1.1 Fraunces,Georgia,serif;color:var(--berry);margin:0 0 10px;text-wrap:balance}
+.rules{margin:0;color:var(--muted);font-size:.95rem}.rules b{color:var(--fg)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px;padding-block:10px}
+nav a{text-decoration:none;color:var(--fg);border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font-weight:600;font-size:.95rem}
+nav a[aria-current]{background:var(--pine);border-color:var(--pine);color:var(--on)}nav a.empty{color:var(--muted);border-style:dashed}
+main{padding-block:16px 40px}h2{font:700 1.5rem Fraunces,Georgia,serif;margin:0}.count{color:var(--muted);margin:2px 0 6px;font-size:.9rem}
+h3{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pine);margin:20px 0 0}
+article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px}
+h4{margin:0;font-size:1.08rem;line-height:1.3}
+.facts{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 0;font-variant-numeric:tabular-nums}.facts span{color:var(--muted)}.facts b{color:var(--fg)}
+.warn{background:var(--warnbg);color:var(--warnfg);border-radius:8px;padding:8px 10px;margin:10px 0 0;font-weight:600;font-size:.92rem}
+.note{color:var(--muted);font-size:.9rem;margin:8px 0 0}ul{padding-left:20px;margin:10px 0 0}
+.btn{display:block;text-align:center;margin-top:12px;background:var(--pine);color:var(--on);text-decoration:none;font-weight:700;border-radius:10px;padding:13px}
+a:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+footer{color:var(--muted);font-size:.85rem;margin-top:24px}
+/* Navidad: cabecera roja con nieve y luces, tarjetas atadas con cinta */
+:root{--bg:#f4f7f2;--gold:#c8962e;--ribbon:#b3202f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1a13;--card:#14261d;--gold:#e8c268;--ribbon:#d9475a}}
+:root[data-theme="dark"]{--bg:#0c1a13;--card:#14261d;--gold:#e8c268;--ribbon:#d9475a}
+header{margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);max-width:none;padding-left:0;padding-right:0;padding-bottom:0;text-align:center;color:#fff;
+ background:radial-gradient(circle,#ffffffcc 1.5px,transparent 2.5px) 0 0/67px 59px,radial-gradient(circle,#ffffff80 1px,transparent 2px) 23px 31px/41px 47px,linear-gradient(#8f1425,#6e0f1d)}
+header .inner{max-width:34rem;margin:0 auto;padding-block:8px 20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.lights{display:flex;justify-content:space-around;border-top:2px solid #0f3b29;overflow:hidden}
+.lights i{width:10px;height:15px;border-radius:50%;background:#ffd45c;box-shadow:0 0 9px 2px currentColor;color:#ffd45c99;animation:blink 2.4s ease-in-out infinite}
+.lights i:nth-child(3n+2){background:#6fe0a3;color:#6fe0a399;animation-delay:.8s}.lights i:nth-child(3n){background:#8fd0ff;color:#8fd0ff99;animation-delay:1.6s}
+@keyframes blink{50%{opacity:.4}}@media (prefers-reduced-motion:reduce){.lights i{animation:none}}
+.tree{font-size:2.4rem;line-height:1;margin-top:14px}
+h1{font:700 2.5rem/1.05 "Mountains of Christmas",Fraunces,serif;color:#fff;margin:6px 0 12px;text-shadow:0 2px 0 #0004}
+.rules{color:#ffe9e6;background:#00000033;border:1px dashed #f3cf7a;border-radius:12px;padding:10px 12px}.rules b{color:#ffe29a}
+nav{border-bottom:5px solid transparent;border-image:repeating-linear-gradient(45deg,var(--ribbon) 0 10px,#fff 10px 20px) 5}
+nav a[aria-current]{background:var(--ribbon);border-color:#6e0f1d;color:#fff}
+h2{font:700 2rem "Mountains of Christmas",Fraunces,serif;color:var(--pine)}h2::before{content:"🎄 "}
+h3{color:var(--ribbon)}h3::before{content:"❄ "}
+article{position:relative;border-top:4px solid var(--ribbon);padding-top:18px}
+article::after{content:"🎁";position:absolute;top:-15px;right:14px;font-size:1.45rem;line-height:1}
+dl.facts{display:grid;grid-template-columns:4.5rem 1fr;gap:4px 8px;margin:10px 0 0}.facts dt{color:var(--muted)}.facts dd{margin:0;font-weight:700;min-width:0}
+h4{padding-right:36px}
+a:focus-visible{outline-color:var(--gold)}
+footer{text-align:center}footer::before{content:"🎅 🎁 ⛄";display:block;font-size:1.6rem;margin-bottom:8px}
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+<header><div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="inner"><div class="tree" aria-hidden="true">🎅🎄🎁</div><h1>Amigo Secreto en familia</h1>
+<p class="rules">Máximo <b>$300.000</b>, en uno o varios regalos.<br>Envía tus opciones antes del <b>8 de diciembre</b>, con enlace, referencia, talla y color.</p></div></header>
+<nav aria-label="Personas"><div class="wrap" id="tabs"></div></nav>
+<main class="wrap" id="view"></main>
+<script>
+const P=[{"id": "sari", "n": "Sari", "items": [{"n": "Pijama Praga Soft Strawberry", "u": "https://dolcedamore.com/products/set-pantalon-praga-soft-strawberry?variant=67787760730414", "s": "M", "w": "Talla M agotada, solo hay L", "b": "Ver producto", "p": "$137.000"}, {"n": "Riñonera amarilla", "u": "https://www.falabella.com.co/falabella-co/product/883929270/rinonera-pkiris100v/883929276", "b": "Ver producto", "p": "$35.990 a $41.990"}, {"n": "Reloj Casio F91WS, blanco", "u": "https://www.falabella.com.co/falabella-co/product/152690666/reloj-casio-para-mujer-blanco-f91ws-7df/152690667", "b": "Ver producto", "p": "$134.900"}, {"n": "Depiladora KöVA, rosa", "u": "https://meli.la/2ZBu5eD", "p": "$56.996", "b": "Ver producto"}, {"n": "Kit de organizadores de maleta, beige", "u": "https://www.mercadolibre.com.co/kit-organizadores-de-maleta-bolsas-de-viaje-x8-piezas-color-beige/p/MCO61431321", "b": "Ver producto", "s": "8 piezas", "p": "$44.900"}, {"n": "Organizador de cables impermeable, negro", "p": "$35.644","u": "https://www.mercadolibre.com.co/estuche-de-cargador-usb-cables-organizador-bolsa-de-cables-impermeable-para-viajes-trabajo-hogar-escuela/p/MCO78809268?pdp_filters=item_id%3AMCO2349931997", "b": "Ver producto"}]}, {"id": "afi", "n": "Afi", "items": [{"n": "Jean Zara Wide Leg, tiro alto", "u": "https://www.zara.com/co/es/jeans-zw-collection-comfort-wide-leg-tiro-alto-p09632262.html?v1=551788924&v2=2419235", "s": "38", "b": "Ver producto", "p": "$219.000"}]}, {"id": "angelita", "n": "Angelita", "items": [{"n": "Crema Nivea Creme, 100 ml", "u": "https://www.farmatodo.com.co/producto/275100553-crema-nivea-creme-frasco-x-100-ml", "p": "$40.550", "b": "Ver producto"}, {"n": "Tenis Skechers Go Walk Now negros", "u": "https://www.falabella.com.co/falabella-co/product/151885638/tenis-mujer-skechers-go-walk-now-negro/151885677", "s": "38 (8 US)", "p": "$299.900", "b": "Ver producto"}, {"n": "Tenis Skechers Bobs Sport negro y blanco", "u": "https://www.falabella.com.co/falabella-co/product/156804756/tenis-skechers-bobs-sport-womens-mujer-negroblanco/156887070", "s": "38 (8 US)", "p": "$197.990 a $219.990", "b": "Ver producto"}, {"n": "Tenis Skechers Bobs Arc Waves Remix negros", "u": "https://www.falabella.com.co/falabella-co/product/73794135/tenis-skechers-bobs-arc-waves-remix/73794141", "s": "38 (8 US)", "p": "$209.800 a $239.800", "b": "Ver producto"}]}, {"id": "susi", "n": "Susi", "items": [{"n": "Trípode selfie stick K&F Concept MS08, negro", "u": "https://www.mercadolibre.com.co/tripode-selfie-stick-kf-concept-ms08-control-remoto-compatibilidad-moviles-adaptador-para-gopro-bluetooth-practico-versatil-portable/p/MCO45425486?pdp_filters=item_id%3AMCO3567017524", "p": "$135.700", "b": "Ver producto"}, {"n": "Funda de silicona para cámara DJI Osmo Pocket 3, púrpura", "u": "https://www.amazon.com/dp/B0H8SWPN7Z?th=1", "p": "US$ 13,59 a US$ 16,99", "b": "Ver producto"}, {"n": "Estuche rígido SQERO para audífonos, beige", "u": "https://a.co/d/08OMNNV3", "p": "US$ 12,99", "b": "Ver producto"}, {"n": "Alexa Echo Dot 3.ª generación, gris oscuro", "u": "https://www.mercadolibre.com.co/altavoz-inteligente-alexa-de-tercera-generacion-echo-dot-amazon-en-color-portugues-gris-oscuro/p/MCO25003196?pdp_filters=item_id%3AMCO2221324343", "p": "$191.995", "b": "Ver producto"}, {"n": "Botines de Shein", "u": "https://onelink.shein.com/61/697seavfubd1?shc=2_RWnygQUv2Ld", "s": "37", "p": "$105.536", "b": "Ver producto"}, {"n": "Pedido de Anabolic Cream", "u": "https://anaboliccream.com/collections/todos-los-productos", "p": "$303.630", "w": "Supera el tope de $300.000", "b": "Ver producto", "l": ["Avena galleta de maní ×2", "Crema de arroz vainilla creamy ×3", "Crema de arroz peanut heaven ×2", "Crema de arroz pnut cup ×1", "Crema de arroz peanut butter ×1", "Crema de arroz cinnamon bun ×1", "Crema de arroz churro gainz ×3", "Código de descuento: ARISSTI"]}]}, {"id": "javi", "n": "Javi", "items": [{"n": "Botas casuales de cuero, marrón", "g": "Zapatos y botas", "u": "https://www.mercadolibre.com.co/botas-casual-clasicas-de-cuero-antideslizantes-para-hombre/up/MCOU3834713658?attributes=SIZE%3A39", "s": "39", "p": "$151.620", "b": "Ver producto"}, {"n": "Tenis Columbia Crestwood, impermeables", "u": "https://www.amazon.com/dp/B0CLWGNH3N", "s": "8", "p": "US$ 67,50","b": "Ver producto"}, {"n": "Tenis Columbia de senderismo, opción 1", "u": "https://www.amazon.com/dp/B0C23G3XWP", "s": "8", "p": "US$ 60,00","b": "Ver producto"}, {"n": "Tenis Columbia de senderismo, opción 2", "u": "https://www.amazon.com/dp/B07JHL9L89", "s": "8", "p": "US$ 60,00","b": "Ver producto"}, {"n": "Bota CAT Press Hi verde", "u": "https://www.mercadolibre.com.co/bota-hombre-cat-press-hi-verde/up/MCOU5978831208", "s": "8 US", "p": "$307.930", "w": "Supera el tope de $300.000", "b": "Ver producto"}, {"n": "Bermuda Bearcliff", "u": "https://www.falabella.com.co/falabella-co/product/883482859/Bermuda-Hombre-Bearcliff/883482873", "s": "L", "p": "$70.990", "g": "Ropa", "b": "Ver producto"}, {"n": "Pantalones de pijama en microforro, paquete de 3", "p": "US$ 36,99","u": "https://www.amazon.com/Wenouy-pantalones-microforro-bolsillos-el%C3%A1stica/dp/B0FZCDPRRF", "s": "L", "g": "Pijamas", "b": "Ver producto"}, {"n": "Pijama navideña Snoopy blanca", "u": "https://www.mercadolibre.com.co/pijama-navidena-snoopy-blanca-hombre-mujer-unisex/up/MCOU5834237469?attributes=COLOR%3ABlanco%2CSIZE%3AMCOU5834237469", "s": "L", "p": "$95.933", "b": "Ver producto"}, {"n": "Pijama manga corta Benetton", "u": "https://www.falabella.com.co/falabella-co/product/883271795/Pijama-Hombre-Manga-corta-con-Logo-de-Algodon-Benetton/883271800", "s": "L", "p": "$82.990", "b": "Ver producto"}]}, {"id": "jimmy", "n": "Jimmy", "items": []}, {"id": "tom", "n": "Tom", "items": []}];
+const el=(t,txt,c)=>{const e=document.createElement(t);if(txt)e.textContent=txt;if(c)e.className=c;return e};
+const tabs=document.getElementById('tabs'),view=document.getElementById('view');
+for(const p of P){const a=el('a',p.n,p.items.length?'':'empty');a.href='#'+p.id;a.dataset.id=p.id;tabs.append(a)}
+function card(i){const c=el('article');c.append(el('h4',i.n));
+ const f=el('dl','','facts');for(const [k,v] of [['Talla',i.s||'No aplica'],['Precio',i.p||'Por confirmar']])f.append(el('dt',k),el('dd',v));c.append(f);
+ if(i.w)c.append(el('p',i.w,'warn'));if(i.t)c.append(el('p',i.t,'note'));
+ if(i.l){const l=el('ul');for(const x of i.l)l.append(el('li',x));c.append(l)}
+ if(i.u){const a=el('a',i.b,'btn');a.href=i.u;a.target='_blank';a.rel='noopener';c.append(a)}return c}
+function show(){const p=P.find(x=>'#'+x.id===location.hash)||P[0];
+ for(const a of tabs.children)a.dataset.id===p.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ const n=p.items.length;view.replaceChildren(el('h2','Lista de '+p.n),el('p',n?n+(n>1?' opciones':' opción'):'','count'));
+ if(!n){const c=el('article');c.append(el('h4','Todavía no hay lista'),el('p','Manda tus ideas al grupo Navidad para agregarlas aquí.','note'));view.append(c)}
+ for(const i of p.items){if(i.g)view.append(el('h3',i.g));view.append(card(i))}
+ view.append(el('footer','Precios y disponibilidad revisados o enviados entre el 25 y el 26 de noviembre. Pueden cambiar. Antes de comprar, revisa que llegue a tu dirección.'))}
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});show();
+</script>
+</body>
+</html>
